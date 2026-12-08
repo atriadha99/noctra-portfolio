@@ -63,7 +63,7 @@ export default function StreamingRowsShowcase() {
 
   return (
     <section id="trending" className="relative z-20 space-y-6 md:space-y-10 pb-12 -mt-16 sm:-mt-24 md:-mt-32">
-      {/* 1. Iconic Netflix "Top 10 di Indonesia Hari Ini" with Giant Outlined Numbers */}
+      {/* 1. Pilihan proyek (row utama) */}
       <Top10CarouselRow
         id="top-10"
         title={t('Pilihan Proyek', 'Project Highlights')}

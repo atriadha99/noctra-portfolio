@@ -47,13 +47,13 @@ export default function Footer() {
               {t('Beranda Proyek', 'Project Billboard')}
             </a>
             <a href="#trending" className="block hover:underline">
-              {t('10 Proyek Teratas', 'Top 10 Ranked')}
+              {t('Pilihan Proyek', 'Project Highlights')}
             </a>
             <a href="#featured-row" className="block hover:underline">
               {t('Proyek Unggulan', 'Featured Projects')}
             </a>
             <a href="#continue-watching" className="block hover:underline">
-              {t('Lanjutkan Menonton', 'Continue Watching')}
+              {t('Sedang Dikerjakan', 'In Progress')}
             </a>
             <a href="#catalog" className="block hover:underline">
               {t('Katalog Keahlian', 'Skills Catalog')}

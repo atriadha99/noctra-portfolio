@@ -82,7 +82,7 @@ export default function StreamingNavbar() {
     { name: t('Proyek Unggulan', 'Featured'), href: '#featured-row' },
     { name: t('Acara TV & Series', 'Series Timeline'), href: '#journey' },
     { name: t('Layanan & Harga', 'Services & Pricing'), href: '#services' },
-    { name: t('10 Teratas', 'Top 10'), href: '#top-10' },
+    
     { name: t('Telusuri Keahlian', 'Skills Matrix'), href: '#capabilities' },
   ];
 
@@ -96,8 +96,8 @@ export default function StreamingNavbar() {
     },
     {
       id: 2,
-      title: 'TemuCashflow: Web & Native Mobile Sync',
-      desc: 'Pencatatan kas dan integrasi offline-first ledger aktif.',
+      title: 'TemuCashflow: aplikasi Android (dalam pengembangan)',
+      desc: 'Pencatatan pemasukan/pengeluaran dan fitur inti sedang dikembangkan.',
       time: 'Update',
       unread: true,
     },

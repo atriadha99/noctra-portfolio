@@ -65,7 +65,7 @@ export default function Hero() {
               I build thoughtful web and mobile experiences with modern technologies, from interface to deployment.
             </p>
             <p className="text-sm md:text-base text-zinc-400 mt-4 leading-relaxed max-w-xl">
-              Grounded in rigorous software engineering and refined by 6+ years of specialty F&amp;B operational discipline — bridging technical precision, customer psychology, and tactile digital interfaces.
+              Pengalaman teknis dipadukan dengan latar belakang operasional di industri F&B (beberapa tahun), membantu memahami kebutuhan pengguna dan layanan yang rapi.
             </p>
           </div>
 

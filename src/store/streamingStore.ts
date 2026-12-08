@@ -79,12 +79,12 @@ export const useStreamingStore = create<StreamingState>((set, get) => ({
     if (typeof window !== 'undefined') {
       try {
         const stored = localStorage.getItem('noctra_stream_bookmarks');
-        return stored ? JSON.parse(stored) : ['pt-abb-dashboard', 'noctra-portfolio'];
+        return stored ? JSON.parse(stored) : [];
       } catch {
-        return ['pt-abb-dashboard', 'noctra-portfolio'];
+        return [];
       }
     }
-    return ['pt-abb-dashboard', 'noctra-portfolio'];
+    return [];
   })(),
 
   toggleBookmark: (id: string, title?: string) => {

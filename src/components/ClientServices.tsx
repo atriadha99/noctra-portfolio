@@ -113,8 +113,8 @@ const serviceTiers: ServiceTier[] = [
     badge: 'Operasional & Analitik',
     badgeEn: 'Operations & Telemetry',
     icon: LayoutDashboard,
-    description: 'Sistem dashboard manajemen internal untuk monitoring data real-time, manajemen armada/stok, dan reporting efisien.',
-    descriptionEn: 'Internal business intelligence and operations console for real-time telemetry, fleet/inventory audits, and rapid reporting.',
+    description: 'Sistem dashboard manajemen internal untuk pemantauan data operasional, manajemen armada/stok, dan reporting efisien.',
+    descriptionEn: 'Internal business intelligence and operations console for operational data visibility, fleet/inventory audits, and rapid reporting.',
     features: [
       'Visualisasi grafik interaktif & KPI cards',
       'Manajemen data CRUD lengkap (Tambah/Ubah/Hapus)',
@@ -123,7 +123,7 @@ const serviceTiers: ServiceTier[] = [
       'Arsitektur cloud database (Neon / Supabase PostgreSQL)'
     ],
     featuresEn: [
-      'Interactive analytics charts & real-time KPI tiles',
+      'Interactive analytics charts & KPI panels',
       'Complete CRUD records management',
       'Role-based permission gating (Admin, Manager, Staff)',
       'One-click Excel / CSV / PDF report exports',

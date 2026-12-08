@@ -155,7 +155,6 @@ export default function StreamingDetailModal() {
 
               {/* Action Buttons Toolbar */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                {/* Netflix Play / Live Demo Button */}
                 {project.verifiedLiveUrl && (
                   <a
                     href={project.verifiedLiveUrl}
@@ -164,8 +163,13 @@ export default function StreamingDetailModal() {
                     className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-[4px] bg-white text-black font-bold text-sm sm:text-base hover:bg-white/80 active:bg-white/60 transition-colors cursor-pointer shadow-lg"
                   >
                     <Play className="w-4 h-4 fill-black" />
-                    <span>{t('Putar Demo', 'Live Demo')}</span>
+                    <span>{t('Buka tautan', 'Open link')}</span>
                   </a>
+                )}
+                {!project.verifiedLiveUrl && !project.verifiedGithubUrl && (
+                  <span className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-[4px] bg-white/10 text-white font-bold text-sm sm:text-base border border-white/20">
+                    {t('Lihat studi kasus di bawah', 'See case study below')}
+                  </span>
                 )}
 
                 {/* GitHub Button */}

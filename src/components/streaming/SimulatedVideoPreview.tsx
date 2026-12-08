@@ -168,7 +168,7 @@ export default function SimulatedVideoPreview({
           <div className="space-y-2.5 max-w-sm">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-blue-400 font-semibold">Sistem Layanan & Pengaduan Terpadu</span>
-              <span className="text-emerald-400 font-semibold">SLA &lt; 48H</span>
+              <span className="text-emerald-400 font-semibold">Pemantauan status</span>
             </div>
             <div className="grid grid-cols-3 gap-2 font-mono">
               <div className="p-2 rounded bg-black/70 border border-blue-500/20 text-center">
@@ -181,7 +181,7 @@ export default function SimulatedVideoPreview({
               </div>
               <div className="p-2 rounded bg-black/70 border border-blue-500/20 text-center">
                 <span className="block text-[9px] text-zinc-500">DISPATCH SLA</span>
-                <span className="text-xs font-bold text-emerald-400">REALTIME</span>
+                <span className="text-xs font-bold text-emerald-400">AKTIF</span>
               </div>
             </div>
           </div>

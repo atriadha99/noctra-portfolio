@@ -33,9 +33,9 @@ export default function HomePage() {
         <StreamingCatalogFilter />
         <BecauseYouViewed />
         <DeveloperJourney />
-        <StudioMusic />
         <ClientServices />
         <ContactSection />
+        <StudioMusic />
       </main>
 
       <Footer />

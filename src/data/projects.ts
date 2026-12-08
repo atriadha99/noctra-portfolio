@@ -68,8 +68,8 @@ export const projectsData: Project[] = [
     categories: ['Web Development', 'UI/UX', 'Backend & Database'],
     year: '2026',
     role: 'Lead Front-End & UI Architect',
-    description: 'Sistem Layanan & Pengaduan Terpadu untuk Kantor Cabang Dinas Pendidikan Wilayah VIII Jawa Barat. Mengintegrasikan penerimaan aduan publik, verifikasi berkas perizinan sekolah, pelacakan tiket aduan real-time, dan dashboard analitik kependidikan dengan arsitektur modern Next.js dan Supabase.',
-    descriptionEn: "Integrated Public Grievance & Service Portal for Branch Office of West Java Education Department Region VIII. Features public grievance intake, school permit verification, real-time ticket tracking, and educational analytics dashboard built with Next.js and Supabase.",
+    description: 'Sistem Layanan & Pengaduan Terpadu untuk Kantor Cabang Dinas Pendidikan Wilayah VIII Jawa Barat. Mengintegrasikan penerimaan aduan publik, verifikasi berkas perizinan sekolah, pelacakan status tiket aduan, dan dashboard analitik kependidikan dengan arsitektur modern Next.js dan Supabase.',
+    descriptionEn: "Integrated Public Grievance & Service Portal for Branch Office of West Java Education Department Region VIII. Features public grievance intake, school permit verification, ticket status tracking, and educational analytics dashboard built with Next.js and Supabase.",
     techStack: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion'],
     projectUrl: 'https://kcd-jabar.vercel.app',
     verifiedLiveUrl: 'https://kcd-jabar.vercel.app',
@@ -180,64 +180,63 @@ export const projectsData: Project[] = [
       }
     ],
     caseStudy: {
-      overview: 'TemuCashflow dirancang untuk menyelesaikan friksi pencatatan keuangan harian bagi profesional independen dan bisnis keluarga kecil, memastikan seluruh aliran uang tercatat tanpa birokrasi pembukuan yang rumit.',
-      problem: 'Mayoritas aplikasi keuangan konvensional terlalu berat dengan istilah akuntansi rumit atau terbatas hanya pada satu perangkat tanpa sinkronisasi real-time antar anggota tim/keluarga.',
-      approach: 'Menerapkan pendekatan input berbasis gestur cepat pada mobile dan dashboard analitik mendalam pada web. Membangun model data relasional di Supabase PostgreSQL dengan Row-Level Security untuk menjaga integritas dan kerahasiaan catatan.',
-      implementation: 'Frontend web menggunakan React.js dengan visualisasi breakdown cashflow bulanan. Klien mobile diprogram secara native menggunakan Java di Android Studio dengan integrasi Firebase Auth dan Realtime Sync ke basis data Supabase.',
-      result: 'Pencatatan mutasi transaksi dapat diselesaikan dalam hitungan detik. Pengguna memiliki visibilitas penuh atas runway keuangan, kategori pengeluaran terbesar, dan rekap saldo harian.',
-      technologies: ['React.js', 'Supabase (PostgreSQL)', 'Java', 'Android Studio', 'Firebase Cloud Messaging', 'Tailwind CSS']
+      overview: 'TemuCashflow adalah proyek aplikasi Android personal finance yang sedang dikembangkan untuk pencatatan pemasukan dan pengeluaran.',
+      problem: 'Membutuhkan cara praktis mencatat transaksi dan melihat ringkasan dasar keuangan di Android.',
+      approach: 'Mengembangkan aplikasi Android native dengan Java, XML layouts, dan ViewBinding di Android Studio, serta menyimpan data secara lokal menggunakan SQLite.',
+      implementation: 'Fitur yang dikembangkan/direncanakan mencakup pencatatan pemasukan dan pengeluaran, saldo, daftar transaksi, target tabungan, dan statistik; fondasi dompet/pocket sedang dikembangkan. Fitur yang belum selesai tidak dinyatakan sudah jadi.',
+      result: 'Proyek masih dalam pengembangan; detail lebih lanjut akan diperbarui seiring progres.',
+      technologies: ['Java', 'XML layouts', 'ViewBinding', 'SQLite', 'Android Studio']
     }
   },
   {
     id: 'pt-abb-dashboard',
     number: '03',
     title: 'PT ABB Dashboard',
-    tagline: 'Enterprise Industrial Analytics & Operational Monitoring',
-    taglineEn: 'Enterprise Industrial Analytics & Operational Monitoring',
+    tagline: 'Dashboard operasional industri (studi kasus)',
+    taglineEn: 'Industrial operations dashboard (case study)',
     category: 'Enterprise System',
     categoryGroup: 'Enterprise',
     categories: ['Web Development', 'UI/UX', 'Backend & Database'],
     year: '2024 — 2025',
     role: 'Front-End Developer',
-    description: 'Enterprise dashboard dikembangkan untuk monitoring data operasional peralatan industri dan visualisasi informasi bisnis secara real-time. Berfokus pada penyajian data latensi rendah, layout responsif, dan alur pengambilan keputusan yang terukur.',
-    descriptionEn: "Production enterprise dashboard developed for operational monitoring of industrial equipment and real-time business telemetry for PT Anugerah Bersama Bogor. Delivers low-latency data feeds, responsive tablet UI, and decisive audit workflows.",
+    description: 'Dashboard untuk membantu visualisasi data operasional industri sebagai studi kasus. Fokus pada tata letak yang jelas, responsif, dan alur penggunaan yang mudah dipahami. Tidak tersedia demo publik atau akses login.',
+    descriptionEn: "Case study dashboard for visualizing industrial operational data. Focused on clear layout, responsive UI, and understandable workflows. No public demo or login access is provided.",
     techStack: ['React.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'REST API'],
-    projectUrl: 'https://ptabb.vercel.app/',
+    projectUrl: '',
     verifiedLiveUrl: '',
     githubUrl: 'Private Enterprise Repository',
     verifiedGithubUrl: '',
     isFeatured: true,
     isContinueBuilding: true,
     progressPercentage: 96,
-    developmentStatus: 'Sprint 8 • Production Field Optimization',
-    currentSprint: 'Low-latency canvas chart re-render & factory floor tablet UI',
+    developmentStatus: 'Studi kasus (selesai/arsip)',
+    currentSprint: 'Pengembangan tampilan dashboard dan responsivitas antarmuka',
     highlightBadge: 'Enterprise Deployment',
     matchScore: 95,
     contentRating: 'PRODUCTION',
-    runtime: 'Enterprise app',
+    runtime: 'Case study',
     accentColor: '#3b82f6',
     streamingRows: ['trending', 'enterprise', 'continue', 'featured'],
     videoPreviewType: 'dashboard',
     metrics: [
-      { label: 'Type', value: 'Operational dashboard' },
-      { label: 'Focus', value: 'Monitoring & reporting' },
-      { label: 'Device Coverage', value: 'Desktop & Field Tablet' }
+      { label: 'Tipe', value: 'Dashboard operasional (studi kasus)' },
+      { label: 'Fokus', value: 'Visualisasi & alur informasi' },
+      { label: 'Peran', value: 'Front-end development' }
     ],
     architectureNotes: [
-      'Modular dashboard architecture inspired by industrial scada visual standards',
-      'High-throughput state hydration and background polling with graceful backoff',
-      'Zero layout reflow chart re-rendering with hardware-accelerated canvas',
-      'Role-based permission gating for field engineers vs plant managers'
+      'Struktur komponen dashboard yang modular sesuai kebutuhan tampilan.',
+      'Integrasi data melalui REST API sesuai cakupan proyek.',
+      'Antarmuka responsif untuk penggunaan di desktop dan tablet.'
     ],
     screenshots: [
       {
         title: 'Central Industrial Telemetry Hub',
-        caption: 'Real-time multi-machine sensor feed visualization with automated anomaly thresholds.',
-        tag: 'Telemetry'
+        caption: 'Tampilan ringkasan data operasional dalam satu layar (sesuai cakupan proyek).',
+        tag: 'Dashboard'
       },
       {
         title: 'Shift Operator Analytics Matrix',
-        caption: 'Operational duty scheduling, shift handover logs, and uptime KPI dashboards.',
+        caption: 'Contoh tampilan penjadwalan/rekap operasional sesuai kebutuhan proyek.',
         tag: 'Analytics'
       },
       {
@@ -247,12 +246,12 @@ export const projectsData: Project[] = [
       }
     ],
     caseStudy: {
-      overview: 'PT ABB Dashboard adalah platform sentralisasi visualisasi data operasional untuk fasilitas industri, mengkonsolidasikan telemetri mesin, shift operator, dan performa harian ke dalam satu antarmuka yang bersih dan presisi.',
-      problem: 'Sebelum sistem ini dibangun, pengawas lapangan dan manajemen mengandalkan rekonsiliasi laporan manual berbasis spreadsheet yang lambat, rentan inkonsistensi data, dan menyulitkan identifikasi anomali mesin secara cepat.',
-      approach: 'Merancang arsitektur dashboard modular dengan prinsip visual hierarchy yang ketat terinspirasi standar kontrol industri. Setiap modul informasi dikelompokkan berdasarkan prioritas urgensi, dilengkapi visualisasi metrik dengan kontras tinggi tanpa noise visual berlebih.',
-      implementation: 'Frontend dibangun menggunakan React.js dan Tailwind CSS dengan manajemen state terpusat. Mengimplementasikan polling data teroptimasi, caching request API, visualisasi grafik performa interaktif, dan penanganan graceful degradation saat jaringan lapangan tidak stabil.',
-      result: 'Berhasil memangkas waktu pemantauan operasional lapangan hingga lebih dari 60%, memberikan visibilitas metrik seketika bagi pengawas teknis, dan deployed secara stabil di production environment.',
-      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Chart.js', 'Vite', 'REST API Integration']
+      overview: 'PT ABB Dashboard adalah proyek dashboard untuk membantu pemantauan dan visualisasi data operasional di lingkungan industri (studi/kasus proyek).',
+      problem: 'Kebutuhan tampilan terpusat untuk data operasional agar lebih mudah dibaca dibandingkan laporan manual terpisah.',
+      approach: 'Merancang tata letak dashboard yang terstruktur dengan hierarki informasi yang jelas dan komponen antarmuka yang konsisten.',
+      implementation: 'Front-end dibangun dengan React.js, TypeScript, dan Tailwind CSS; visualisasi dan integrasi data dilakukan melalui API sesuai kebutuhan proyek (detail implementasi mengikuti ruang lingkup yang dikerjakan).',
+      result: 'Proyek disajikan sebagai studi kasus/portofolio (case study) mengenai peran dan fitur dashboard yang dikerjakan.',
+      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'REST API']
     }
   },
   {
@@ -518,7 +517,7 @@ export const projectsData: Project[] = [
     categories: ['Experimental', 'UI/UX', 'Web Development'],
     year: '2024 — 2025',
     role: 'Creative Developer',
-    description: 'Laboratorium eksperimen komputasi grafis web, physics-based micro-interactions, dan kinetic typography yang dirancang untuk menguji batas performa browser pada 60fps tanpa memory leak.',
+    description: 'Laboratorium eksperimen komputasi grafis web, physics-based micro-interactions, dan kinetic typography yang dirancang sebagai eksperimen interaksi dan animasi web; hasil dan performa bergantung pada perangkat serta browser.',
     descriptionEn: "Experimental front-end work exploring graphics and interaction techniques; performance varies by device and browser.",
     techStack: ['React.js', 'Vite', 'HTML5 Canvas', 'Web Animations API', 'Tailwind CSS'],
     projectUrl: '',
@@ -528,7 +527,7 @@ export const projectsData: Project[] = [
     isFeatured: true,
     highlightBadge: 'R&D Laboratory',
     matchScore: 96,
-    contentRating: 'LAB 60FPS',
+    contentRating: 'LAB',
     runtime: 'Experiment',
     accentColor: '#a855f7',
     streamingRows: ['trending', 'creative'],
@@ -556,7 +555,7 @@ export const projectsData: Project[] = [
         tag: 'Spring Engine'
       },
       {
-        title: 'Low-End Device 60FPS Telemetry',
+        title: 'Pengujian tampilan di berbagai perangkat',
         caption: 'Chromium DevTools rendering profile showing zero dropped frames under load.',
         tag: 'Performance'
       }
@@ -565,7 +564,7 @@ export const projectsData: Project[] = [
       overview: 'Noctra Velocitra adalah sarana riset dan pengembangan mandiri untuk menghasilkan modul interaksi halus yang nantinya diaplikasikan ke proyek-proyek produksi klien.',
       problem: 'Banyak efek animasi di web modern menyebabkan jank, lonjakan CPU, dan menguras baterai perangkat mobile akibat reflow/repaint yang tidak efisien.',
       approach: 'Mengeksplorasi optimasi kompositing layer pada browser, membatasi manipulasi DOM langsung ke properti GPU-accelerated (transform dan opacity), serta membuat hooks interaksi berbasis requestAnimationFrame.',
-      implementation: 'Dibangun dengan Vite dan React, memanfaatkan manipulasi koordinat cursor real-time, spring physics calculation, dan dynamic kinetic text re-rendering.',
+      implementation: 'Dibangun dengan Vite dan React, memanfaatkan manipulasi koordinat cursor, perhitungan spring physics, dan pembaruan teks kinetik secara dinamis.',
       result: 'Menghasilkan pustaka micro-interactions berbobot ringan yang teruji mulus di perangkat low-end sekalipun, yang kini menjadi pondasi motion system NOCTRA.',
       technologies: ['React.js', 'Vite', 'Web Animations API', 'RAF Loop Engine', 'Tailwind CSS']
     }
@@ -591,7 +590,7 @@ export const projectsData: Project[] = [
     highlightBadge: 'F&B Craft & Tech',
     matchScore: 94,
     contentRating: 'CRAFT',
-    runtime: '6+ Yrs Discipline',
+    runtime: 'Project',
     accentColor: '#eab308',
     streamingRows: ['creative'],
     videoPreviewType: 'brand',
@@ -691,7 +690,7 @@ export const projectsData: Project[] = [
       approach: 'Merancang arsitektur mobile native berbasis teks interaktif, ilustrasi vektor ringan, serta modul kuis offline yang otomatis mensinkronkan skor saat ada koneksi.',
       implementation: 'Diprogram secara native menggunakan Java dan Android Studio dengan SQLite untuk penyimpanan data lokal dan Firebase Auth untuk identitas siswa.',
       result: 'Memberikan pengalaman belajar yang stabil dan bebas hambatan, hemat kuota internet, dan dapat dijalankan di ragam perangkat Android dengan lancar.',
-      technologies: ['Java', 'Android Studio', 'SQLite', 'Firebase Realtime']
+      technologies: ['Java', 'Android Studio', 'SQLite', 'Firebase']
     }
   },
   {
@@ -714,8 +713,8 @@ export const projectsData: Project[] = [
     verifiedGithubUrl: '',
     highlightBadge: 'Commercial Architecture',
     matchScore: 96,
-    contentRating: 'RETAIL',
-    runtime: 'Zero-Wait Cart',
+    contentRating: 'WEB',
+    runtime: 'Web app',
     accentColor: '#f97316',
     streamingRows: ['fintech'],
     videoPreviewType: 'commerce',

@@ -59,7 +59,7 @@ const recommendations: Record<string, { title: string; subtitle: string; technol
       },
       {
         name: 'Supabase',
-        categoryTag: 'BaaS & Realtime Sync',
+        categoryTag: 'Backend & Data',
         matchScore: 96,
         experienceLevel: 'Auth & RLS Architecture',
         description: 'Postgres triggers, Row-Level Security policies, and instant WebSocket state hydration.',
@@ -112,7 +112,7 @@ const recommendations: Record<string, { title: string; subtitle: string; technol
         name: 'Supabase Sync',
         categoryTag: 'Offline-First Cloud',
         matchScore: 95,
-        experienceLevel: 'Postgres Realtime',
+        experienceLevel: 'Relational DB',
         description: 'Local SQLite mutations synchronized upon cellular reconnection with conflict resolution.',
         accentColor: '#3ecf8e',
         featuredIn: ['temucashflow'],

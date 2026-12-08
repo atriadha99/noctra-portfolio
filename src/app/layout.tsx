@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Andika Agung Triadha' }],
   creator: 'Andika Agung Triadha',
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: siteUrl },
   icons: {
     icon: [
       { url: '/noctra-logo.svg', type: 'image/svg+xml' },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     siteName: 'NOCTRA Portfolio',
     images: [
       {
-        url: '/covers/noctra-portfolio.webp',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Andika Agung Triadha — Front-End Developer (NOCTRA)',
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Andika Agung Triadha | Front-End Developer',
     description: 'Front-End Developer di Indonesia. Proyek, pengalaman, dan kontak.',
-    images: ['/covers/noctra-portfolio.webp'],
+    images: ['/og-image.png'],
   },
 }
 

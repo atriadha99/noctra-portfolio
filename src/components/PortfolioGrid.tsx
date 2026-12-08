@@ -21,7 +21,7 @@ const projectsData: Project[] = [
   {
     id: 1,
     title: "PT ABB Dashboard",
-    description: "Enterprise dashboard yang dikembangkan untuk membantu monitoring data operasional dan visualisasi informasi bisnis secara real-time. Fokus utama proyek ini adalah penyajian data yang cepat, responsif, dan mudah dipahami untuk mendukung pengambilan keputusan.",
+    description: "Enterprise dashboard yang dikembangkan untuk membantu monitoring data operasional dan visualisasi informasi bisnis. Fokus utama proyek ini adalah penyajian data yang cepat, responsif, dan mudah dipahami untuk mendukung pengambilan keputusan.",
     techStack: ["React.js", "JavaScript", "Tailwind CSS", "REST API"],
     category: "Enterprise Dashboard",
     projectUrl: "#",

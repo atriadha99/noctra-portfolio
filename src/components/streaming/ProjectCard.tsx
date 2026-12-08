@@ -186,7 +186,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
 
           <div className="relative z-10 flex items-center justify-between text-xs font-bold">
             <span className="text-[#E50914] font-black text-lg">N</span>
-            <span className="text-[#46d369] font-mono">{project.matchScore}% Cocok</span>
+            
           </div>
 
           <div className="relative z-10">

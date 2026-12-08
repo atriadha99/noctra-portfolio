@@ -27,7 +27,7 @@ export const capabilities: CapabilityGroup[] = [
     number: '02',
     category: 'BACKEND & DATA INTEGRATION',
     subtitle: 'Relational data models and resilient cloud endpoints',
-    description: 'Menghubungkan visual antarmuka ke layer data yang aman dan teruji. Menangani autentikasi, model relasional PostgreSQL, dan sinkronisasi real-time.',
+    description: 'Menghubungkan visual antarmuka ke layer data yang aman dan teruji. Menangani autentikasi, model relasional PostgreSQL, dan sinkronisasi data.',
     skills: [
       'Supabase',
       'PostgreSQL',
