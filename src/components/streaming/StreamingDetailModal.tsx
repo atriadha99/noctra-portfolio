@@ -230,19 +230,14 @@ export default function StreamingDetailModal() {
                 {/* Meta Badges Row */}
                 <div className="flex flex-wrap items-center gap-3 text-sm">
                   <span className="text-[#46d369] font-bold text-base">
-                    {project.matchScore}% Cocok
+                    
                   </span>
                   <span className="text-zinc-400 font-medium">{project.year}</span>
                   <span className="border border-white/40 px-1.5 py-0.2 rounded text-xs text-zinc-300">
                     {project.contentRating}
                   </span>
                   <span className="text-zinc-300 text-xs">{project.runtime}</span>
-                  <span className="border border-white/40 px-1.5 py-0.2 rounded text-[10px] text-zinc-300 font-bold">
-                    Ultra HD 4K
-                  </span>
-                  <span className="border border-white/40 px-1.5 py-0.2 rounded text-[10px] text-zinc-300 font-bold">
-                    Spatial Audio
-                  </span>
+
                 </div>
 
                 {/* Synopsis */}
@@ -365,7 +360,7 @@ export default function StreamingDetailModal() {
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#46d369] font-bold">{sim.matchScore}% Cocok</span>
+                        
                         <span className="border border-white/30 px-1 py-0.2 rounded text-[10px] text-zinc-400">
                           {sim.contentRating}
                         </span>

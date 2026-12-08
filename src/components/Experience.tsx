@@ -21,8 +21,8 @@ export default function Experience() {
         </div>
         <p className="text-sm md:text-base text-zinc-400 max-w-md font-light leading-relaxed">
           {t(
-            'Karier ganda yang ditempa dalam rekayasa perangkat lunak modern dan dipertajam oleh enam tahun disiplin operasional F&B specialty volume tinggi.',
-            'Dual-track career grounded in modern software engineering and sharpened by six years of high-volume specialty F&B operational discipline.'
+            'Pengalaman yang menggabungkan pengembangan perangkat lunak dengan pengalaman operasional di bidang layanan F&B.',
+            'Experience spanning software development and operational work in food-and-beverage service.'
           )}
         </p>
       </div>
@@ -31,7 +31,7 @@ export default function Experience() {
         {/* Experience Timeline Column */}
         <div className="lg:col-span-7 space-y-8">
           <p className="text-xs font-mono tracking-widest text-zinc-500 uppercase pb-2 border-b border-white/[0.08]">
-            TIMELINE KRONOLOGIS // 2018 — 2026
+            TIMELINE
           </p>
 
           <div className="space-y-12">
@@ -92,7 +92,7 @@ export default function Experience() {
           <div className="p-6 rounded-2xl border border-white/[0.08] bg-[#0c0c10] space-y-3 font-mono text-xs">
             <span className="text-blue-400 font-bold block">// WHY BARISTA MATTERS</span>
             <p className="text-zinc-300 leading-relaxed font-sans text-sm font-light">
-              "Banyak orang bisa menulis kode. Namun pengalaman mengelola ratusan pesanan kopi di jam sibuk mengajarkan empati pelanggan instan, toleransi tekanan tinggi, efisiensi alur kerja (mise-en-place), dan presisi hingga gram terakhir."
+              "Pengalaman di bar mengajarkan kerja rapi, komunikasi dengan pelanggan, dan konsistensi di bawah tekanan—kebiasaan yang juga berguna saat mengerjakan antarmuka dan alur produk."
             </p>
           </div>
 

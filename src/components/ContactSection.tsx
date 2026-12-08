@@ -123,8 +123,8 @@ export default function ContactSection() {
             </p>
             <p className="text-sm text-[#808080] mt-3 font-normal leading-relaxed max-w-lg">
               {t(
-                'Terbuka untuk kolaborasi full-time, kontrak proyek, atau konsultasi front-end engineering dan UI engineering.',
-                'Open for full-time frontend roles, freelance contracts, and software engineering consultations.'
+                'Terbuka untuk kerja paruh waktu, freelance, kontrak, dan proyek. Saya kuliah Senin–Rabu dan perkiraan lulus Agustus 2027.',
+                'Open to part-time, freelance, contract, and project-based work. Classes are Monday–Wednesday; expected graduation August 2027.'
               )}
             </p>
           </div>
@@ -220,7 +220,7 @@ export default function ContactSection() {
 
             {/* Task 4: Verified LinkedIn URL */}
             <a
-              href="https://www.linkedin.com/in/andika-triadha-844976294/"
+              href="https://www.linkedin.com/in/andika-agung-triadha-57671116b/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between p-4 rounded-[6px] border border-white/[0.08] bg-[#181818] hover:border-[#E50914]/60 hover:bg-[#202020] transition-all group"
@@ -234,7 +234,7 @@ export default function ContactSection() {
                     {t('JARINGAN PROFESIONAL', 'PROFESSIONAL NETWORK')}
                   </span>
                   <span className="text-white font-medium group-hover:text-[#E50914] transition-colors">
-                    linkedin.com/in/andika-triadha-844976294
+                    linkedin.com/in/andika-agung-triadha-57671116b
                   </span>
                 </div>
               </div>

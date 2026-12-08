@@ -71,7 +71,7 @@ export default function Footer() {
             </a>
             {/* Task 4: Verified LinkedIn URL */}
             <a
-              href="https://www.linkedin.com/in/andika-triadha-844976294/"
+              href="https://www.linkedin.com/in/andika-agung-triadha-57671116b/"
               target="_blank"
               rel="noopener noreferrer"
               className="block hover:underline"
@@ -131,10 +131,10 @@ export default function Footer() {
               HKI No. 0002819-A Terdaftar
             </span>
             <span className="block text-zinc-500">
-              Lighthouse Score: 98+
+              
             </span>
             <span className="block text-zinc-500">
-              Status: {t('Terbuka untuk Tawaran Kerja', 'Open for Opportunities')}
+              Status: {t('Terbuka untuk paruh waktu/freelance/kontrak/proyek', 'Open to part-time, freelance, contract, project work')}
             </span>
           </div>
         </div>

@@ -66,7 +66,7 @@ export default function StreamingRowsShowcase() {
       {/* 1. Iconic Netflix "Top 10 di Indonesia Hari Ini" with Giant Outlined Numbers */}
       <Top10CarouselRow
         id="top-10"
-        title={t('10 Proyek Teratas di Indonesia Hari Ini', 'Top 10 Projects in Indonesia Today')}
+        title={t('Pilihan Proyek', 'Project Highlights')}
         projects={top10Projects}
       />
 
@@ -85,7 +85,7 @@ export default function StreamingRowsShowcase() {
       {/* 3. Lanjutkan Menonton untuk Rekruter (Continue Watching) - 'Dalam Pengerjaan' removed per task 6 */}
       <ProjectCarouselRow
         id="continue-watching"
-        title={t('Lanjutkan Menonton untuk Rekruter', 'Continue Watching for Recruiters')}
+        title={t('Sedang Dikerjakan', 'In Progress')}
         subtitle={t('Sprint aktif dengan persentase progres penyelesaian', 'Active sprints with completion progress tracking')}
         projects={continueWatchingProjects}
       />
@@ -129,7 +129,7 @@ export default function StreamingRowsShowcase() {
       {/* 7. Creative Labs & Kinetic Experiences */}
       <ProjectCarouselRow
         id="creative-labs"
-        title={t('Laboratorium Kreatif & Eksperimen 60 FPS', 'Creative Labs & 60 FPS Experiments')}
+        title={t('Laboratorium Kreatif & Eksperimen', 'Creative Labs & Experiments')}
         badge="GPU Composited"
         subtitle={t(
           'Animasi berbasis fisika kanvas, mikro-interaksi responsif, dan estetika kafe',

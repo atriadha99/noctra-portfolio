@@ -41,7 +41,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
         }}
         tabIndex={0}
         role="button"
-        aria-label={`${project.title} - ${project.matchScore}% cocok`}
+        aria-label={project.title}
         className="w-full h-full rounded-[4px] overflow-hidden bg-[#181818] border border-white/10 relative cursor-pointer shadow-md transition-transform duration-300 flex flex-col justify-between"
       >
         {/* Task 11: 16:9 Cover Image (Screenshots for live projects, dark consistent template for others) */}
@@ -86,7 +86,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
           </div>
 
           <span className="text-[#46d369] font-bold text-xs">
-            {project.matchScore}% {t('Cocok', 'Match')}
+            
           </span>
         </div>
 
@@ -120,10 +120,10 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-white text-black text-[10px] font-bold hover:bg-white/80 transition-colors cursor-pointer"
-                  title="Live Demo"
+                  title="Live demo"
                 >
                   <ExternalLink className="w-2.5 h-2.5" />
-                  <span>Live Demo</span>
+                  <span>Live demo</span>
                 </a>
               )}
               {project.verifiedGithubUrl && (
@@ -265,7 +265,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
                   className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-white text-black text-xs font-bold hover:bg-white/90 active:bg-white/70 transition-colors shadow cursor-pointer"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Live Demo</span>
+                  <span>Live demo</span>
                 </a>
               )}
               {project.verifiedGithubUrl && (
@@ -285,7 +285,7 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
 
           {/* Metadata Row */}
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#46d369] font-bold">{project.matchScore}% Cocok</span>
+            
             <span className="border border-white/40 px-1 py-0.2 rounded text-[10px] text-zinc-300">
               {project.contentRating}
             </span>

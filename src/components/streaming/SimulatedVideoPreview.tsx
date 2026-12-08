@@ -177,7 +177,7 @@ export default function SimulatedVideoPreview({
               </div>
               <div className="p-2 rounded bg-black/70 border border-blue-500/20 text-center">
                 <span className="block text-[9px] text-zinc-500">INTEGRATED</span>
-                <span className="text-xs font-bold text-white">180+ SMKN</span>
+                <span className="text-xs font-bold text-white">Beberapa sekolah</span>
               </div>
               <div className="p-2 rounded bg-black/70 border border-blue-500/20 text-center">
                 <span className="block text-[9px] text-zinc-500">DISPATCH SLA</span>
@@ -266,7 +266,7 @@ export default function SimulatedVideoPreview({
               craft: <span className="text-yellow-400">'high-velocity-engineering'</span>,
             </p>
             <p className="pl-3 text-zinc-300">
-              match: <span className="text-cyan-400">{project.matchScore}%</span>
+              status: <span className="text-cyan-400">Project</span>
             </p>
             <p className="text-purple-400">&#125;;</p>
           </div>
@@ -275,7 +275,7 @@ export default function SimulatedVideoPreview({
         {project.videoPreviewType === 'kinetic' && (
           <div className="text-center space-y-1">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-purple-300">
-              60 FPS GPU COMPOSITOR
+              Interaction preview
             </p>
             <p className="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
               Hardware-Accelerated Physics
@@ -343,7 +343,7 @@ export default function SimulatedVideoPreview({
           <span className="text-blue-400">{project.year}</span>
         </div>
         <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-          <span>{project.matchScore}% MATCH</span>
+          
         </div>
       </div>
     </div>

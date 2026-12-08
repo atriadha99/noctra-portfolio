@@ -96,7 +96,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/andika-triadha-844976294/"
+                href="https://www.linkedin.com/in/andika-agung-triadha-57671116b/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-zinc-300 hover:text-white hover:border-white/30 transition-colors"

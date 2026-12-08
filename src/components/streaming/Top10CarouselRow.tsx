@@ -122,7 +122,7 @@ export default function Top10CarouselRow({ id, title, projects }: Top10CarouselR
                   {/* Top "N" Series Badge */}
                   <div className="relative z-10 flex items-center justify-between text-[10px] font-bold">
                     <span className="text-[#E50914] font-black text-sm">N</span>
-                    <span className="text-[#46d369] font-mono">{project.matchScore}%</span>
+                    
                   </div>
 
                   {/* Bottom Title & Tagline */}

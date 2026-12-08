@@ -56,7 +56,7 @@ export const capabilities: CapabilityGroup[] = [
     number: '04',
     category: 'TOOLS & STUDIO WORKFLOW',
     subtitle: 'Version control, design handoff, and production delivery',
-    description: 'Disiplin alur kerja studio dari perancangan wireframe dan design tokens di Figma hingga pipeline deployment zero-downtime di cloud platform.',
+    description: 'Disiplin alur kerja studio dari perancangan wireframe dan design tokens di Figma hingga proses deployment di platform cloud (mis. Vercel).',
     skills: [
       'Git & GitHub Workflow',
       'Vercel Deployment',

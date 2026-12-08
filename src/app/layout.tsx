@@ -15,22 +15,23 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: 'swap',
 })
 
+const siteUrl = 'https://atriadha.my.id'
+
 export const metadata: Metadata = {
-  title: 'NOCTRA / ANDIKA AGUNG TRIADHA — Front-End Developer & Digital Product Builder',
-  description: 'Digital Product Studio & Portfolio of Andika Agung Triadha (NOCTRA). Building thoughtful web and mobile experiences with modern technologies, from interface to deployment. Based in Bandung, Indonesia.',
+  title: 'Andika Agung Triadha | Front-End Developer',
+  description: 'Portfolio Andika Agung Triadha (NOCTRA), Front-End Developer di Indonesia. Proyek web dan mobile, pengalaman, dan kontak.',
   keywords: [
-    'NOCTRA',
     'Andika Agung Triadha',
+    'NOCTRA',
     'Front-End Developer',
-    'Digital Product Builder',
-    'Creative Technologist',
+    'Portfolio',
     'React',
     'Next.js',
-    'TypeScript',
-    'Bandung Indonesia'
+    'Indonesia'
   ],
-  authors: [{ name: 'Andika Agung Triadha (NOCTRA)' }],
-  creator: 'NOCTRA',
+  authors: [{ name: 'Andika Agung Triadha' }],
+  creator: 'Andika Agung Triadha',
+  metadataBase: new URL(siteUrl),
   icons: {
     icon: [
       { url: '/noctra-logo.svg', type: 'image/svg+xml' },
@@ -41,17 +42,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://atriadha.my.id',
-    title: 'NOCTRA / ANDIKA AGUNG TRIADHA',
-    description: 'Front-End Developer & Digital Product Builder. Building thoughtful web and mobile experiences with modern technologies.',
-    siteName: 'NOCTRA Studio'
+    locale: 'id_ID',
+    alternateLocale: 'en_US',
+    url: siteUrl,
+    title: 'Andika Agung Triadha | Front-End Developer',
+    description: 'Front-End Developer di Indonesia. Lihat proyek, pengalaman, dan hubungi untuk kerja paruh waktu, freelance, kontrak, atau proyek.',
+    siteName: 'NOCTRA Portfolio',
+    images: [
+      {
+        url: '/covers/noctra-portfolio.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Andika Agung Triadha — Front-End Developer (NOCTRA)',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NOCTRA / ANDIKA AGUNG TRIADHA',
-    description: 'Front-End Developer & Digital Product Builder. Based in Bandung, Indonesia.'
-  }
+    title: 'Andika Agung Triadha | Front-End Developer',
+    description: 'Front-End Developer di Indonesia. Proyek, pengalaman, dan kontak.',
+    images: ['/covers/noctra-portfolio.webp'],
+  },
 }
 
 export default function RootLayout({
@@ -60,8 +71,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${plusJakarta.variable}`}>
-      <body className="bg-[#09090b] text-[#f4f4f5] antialiased selection:bg-blue-500/30 selection:text-white">
+    <html lang="id" className={`${spaceGrotesk.variable} ${plusJakarta.variable}`}>
+      <body className="bg-[#141414] text-[#ffffff] antialiased selection:bg-[#E50914] selection:text-white">
         <SmoothScroll />
         {children}
       </body>

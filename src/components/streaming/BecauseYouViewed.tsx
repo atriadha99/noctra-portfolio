@@ -208,7 +208,7 @@ export default function BecauseYouViewed() {
                     >
                       {tech.categoryTag}
                     </span>
-                    <span className="text-emerald-400 font-bold whitespace-nowrap shrink-0">{tech.matchScore}% MATCH</span>
+                    <span className="text-emerald-400 font-bold whitespace-nowrap shrink-0"></span>
                   </div>
 
                   <div>

@@ -124,3 +124,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Anchor offset for fixed header */
+section[id], div[id="hero"], [id="catalog"], [id="contact"], [id="about"], [id="experience"], [id="services"], [id="journey"], [id="capabilities"], [id="trending"], [id="top-10"], [id="featured-row"], [id="continue-watching"], [id="popular-now"], [id="enterprise-systems"], [id="fintech-mobile"], [id="creative-labs"] {
+  scroll-margin-top: 96px;
+}

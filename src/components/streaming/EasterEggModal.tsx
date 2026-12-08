@@ -42,7 +42,7 @@ const funnyNotes = [
 const secretPhotography = [
   {
     title: 'Barista Morning Mise-en-Place',
-    location: 'Riels Coffee, Bandung',
+    location: 'Bandung (pengalaman barista)' ,
     camera: 'Fuji X-T4 • 35mm f/1.4',
     settings: '1/250s • f/2.0 • ISO 320',
     caption: 'Steam wand reflection, early morning natural window light before the 7:00 AM rush.',

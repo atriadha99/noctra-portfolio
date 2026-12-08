@@ -1,20 +1,20 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Info, Volume2, VolumeX, RotateCcw, Plus, Check, Download } from 'lucide-react';
-import { projectsData, Project } from '@/data/projects';
+import { Play, Info, Volume2, VolumeX, Plus, Check, Download, MapPin, Pause, PlayCircle } from 'lucide-react';
+import { projectsData } from '@/data/projects';
 import { useStreamingStore } from '@/store/streamingStore';
 import { useLanguageStore } from '@/store/languageStore';
 import SimulatedVideoPreview from './SimulatedVideoPreview';
 
-// Top featured showcase projects
 const featuredProjects = projectsData.filter((p) => p.isFeatured).slice(0, 4);
 
 export default function CinematicHero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
 
   const { openModal, toggleBookmark, isBookmarked, isMuted, toggleMute } = useStreamingStore();
   const { language, t } = useLanguageStore();
@@ -27,19 +27,11 @@ export default function CinematicHero() {
     setProgress(0);
   }, []);
 
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + featuredProjects.length) % featuredProjects.length);
-    setProgress(0);
-  }, []);
-
-  // Auto-rotation timer with progress bar
   useEffect(() => {
     if (isPaused) return;
-
     const intervalTime = 8000;
     const stepTime = 100;
     const increment = (stepTime / intervalTime) * 100;
-
     const timer = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -49,17 +41,33 @@ export default function CinematicHero() {
         return prev + increment;
       });
     }, stepTime);
-
     return () => clearInterval(timer);
   }, [isPaused, handleNext]);
 
+  // Pause rotation on focus within hero
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const onFocusIn = () => setIsPaused(true);
+    const onFocusOut = (e: FocusEvent) => {
+      if (!el.contains(e.relatedTarget as Node)) setIsPaused(false);
+    };
+    el.addEventListener('focusin', onFocusIn);
+    el.addEventListener('focusout', onFocusOut);
+    return () => {
+      el.removeEventListener('focusin', onFocusIn);
+      el.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
+
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Cinematic Featured Billboard"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full min-h-[85vh] sm:min-h-[92vh] flex flex-col justify-end overflow-hidden pt-24 pb-20 sm:pb-28 px-4 sm:px-8 md:px-12 select-none bg-[#141414]"
+      className="relative w-full min-h-[85vh] sm:min-h-[92vh] flex flex-col justify-end overflow-hidden pt-28 pb-20 sm:pb-28 px-4 sm:px-8 md:px-12 select-none bg-[#141414]"
     >
       {/* Background Cinematic Visual / Simulated Video */}
       <div className="absolute inset-0 z-0 overflow-hidden bg-[#141414]">
@@ -72,187 +80,175 @@ export default function CinematicHero() {
             transition={{ duration: 0.9, ease: 'easeOut' }}
             className="absolute inset-0 w-full h-full"
           >
-            {/* Real 16:9 Project Screenshot as Authentic Cinematic Billboard Backdrop */}
             <img
               src={`/covers/${currentProject.id}.webp?v=5`}
               alt={currentProject.title}
-              className="absolute inset-0 w-full h-full object-cover object-top opacity-65 md:opacity-75 transition-opacity duration-700"
+              className="absolute inset-0 w-full h-full object-cover object-top opacity-60 md:opacity-70 transition-opacity duration-700"
               onError={(e) => {
                 (e.currentTarget as HTMLElement).style.display = 'none';
               }}
             />
-
-            {/* Subtle Telemetry Overlay */}
             <SimulatedVideoPreview
               project={currentProject}
               isPlaying={true}
               isMuted={isMuted}
-              className="w-full h-full object-cover mix-blend-screen opacity-35"
+              className="w-full h-full object-cover mix-blend-screen opacity-30"
             />
           </motion.div>
         </AnimatePresence>
-
-        {/* Netflix Exact Multi-Stop Gradient Overlays */}
-        {/* Left-to-right dark gradient for text legibility */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              'linear-gradient(77deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 45%, rgba(0,0,0,0) 80%)',
+              'linear-gradient(77deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.65) 40%, rgba(0,0,0,0.15) 75%, rgba(0,0,0,0) 90%)',
           }}
         />
-
-        {/* Bottom vertical fade seamlessly into Netflix black #141414 */}
         <div
           className="absolute inset-0 z-10 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, transparent 55%, rgba(20,20,20,0.6) 75%, #141414 100%)',
+              'linear-gradient(180deg, transparent 45%, rgba(20,20,20,0.5) 70%, #141414 100%)',
           }}
         />
-
-        {/* Top subtle vignette */}
         <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
       </div>
 
-      {/* Main Hero Content Column */}
-      <div className="relative z-20 max-w-3xl space-y-4 sm:space-y-5">
-        {/* Top "N SERIES" Badge */}
+      {/* Main Hero Content */}
+      <div className="relative z-20 max-w-4xl space-y-5 sm:space-y-6">
         <motion.div
-          key={`series-${currentProject.id}`}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="flex items-center gap-2 tracking-[0.25em] text-xs font-bold"
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/20 bg-black/50 backdrop-blur-sm text-[11px] sm:text-xs font-mono tracking-widest text-zinc-200 uppercase"
         >
-          <span className="text-[#E50914] font-black text-base leading-none">N</span>
-          <span className="text-zinc-200 text-[11px] font-sans font-extrabold uppercase">
-            S E R I E S
-          </span>
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          {t('Terbuka untuk pekerjaan paruh waktu, freelance, kontrak, dan proyek', 'Open to part-time, freelance, contract, and project-based work')}
         </motion.div>
 
-        {/* Big Netflix Billboard Title */}
-        <div className="space-y-2">
-          <motion.h1
-            key={`title-${currentProject.id}`}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] uppercase leading-[0.95]"
-          >
-            {currentProject.title}
-          </motion.h1>
-
-          {/* Top 10 Badge Ribbon */}
-          <motion.div
-            key={`top10-${currentProject.id}`}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center gap-2.5 pt-1"
-          >
-            <div className="flex items-center justify-center bg-[#E50914] text-white font-black text-[10px] sm:text-xs px-1.5 py-0.5 rounded-[2px] tracking-tight">
-              TOP 10
-            </div>
-            <span className="text-white font-bold text-sm sm:text-base drop-shadow-md">
-              {t('#1 dalam Kategori Web & Aplikasi Hari Ini', '#1 in Web & Apps Category Today')}
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Synopsis Description */}
-        <motion.p
-          key={`desc-${currentProject.id}`}
-          initial={{ opacity: 0, y: 15 }}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-sm sm:text-base md:text-lg text-white/95 leading-relaxed font-normal max-w-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] line-clamp-3"
+          transition={{ duration: 0.5, delay: 0.05 }}
+          className="space-y-2"
         >
-          {language === 'en' && currentProject.descriptionEn ? currentProject.descriptionEn : currentProject.description}
+          <p className="text-xs sm:text-sm font-mono tracking-[0.2em] text-zinc-300 uppercase">
+            {t('Portofolio', 'Portfolio')}
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+            Andika Agung Triadha
+          </h1>
+          <p className="text-lg sm:text-xl md:text-2xl font-semibold text-zinc-100">
+            Front-End Developer
+          </p>
+          <p className="flex items-center gap-2 text-sm sm:text-base text-zinc-300 font-mono">
+            <MapPin className="w-4 h-4 text-[#E50914] shrink-0" />
+            {t('Indonesia', 'Indonesia')}
+          </p>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-sm sm:text-base md:text-lg text-zinc-200 leading-relaxed max-w-2xl font-light"
+        >
+          {t(
+            'Saya membangun pengalaman web dan mobile yang rapi, performa baik, dan siap produksi — dari antarmuka hingga integrasi data.',
+            'I build clean, performant, production-ready web and mobile experiences — from interface to data integration.'
+          )}
         </motion.p>
 
-        {/* Signature Netflix Buttons: Play, More Info, Download CV & Bookmark */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
           className="flex flex-wrap items-center gap-3 pt-2"
         >
-          {/* Exact Netflix White Play Button */}
           <a
-            href={
-              currentProject.verifiedLiveUrl ||
-              (currentProject.projectUrl !== '#' && !currentProject.projectUrl.includes('Coming Soon') && currentProject.projectUrl !== ''
-                ? currentProject.projectUrl
-                : currentProject.githubUrl.startsWith('http')
-                ? currentProject.githubUrl
-                : '#catalog')
-            }
-            target={
-              (currentProject.verifiedLiveUrl || currentProject.projectUrl.startsWith('http') || currentProject.githubUrl.startsWith('http'))
-                ? '_blank'
-                : '_self'
-            }
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-[4px] bg-white text-black font-bold text-sm sm:text-base hover:bg-white/80 active:bg-white/60 transition-colors shadow-lg cursor-pointer"
+            href="#catalog"
+            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-[4px] bg-white text-black font-bold text-sm sm:text-base hover:bg-white/80 transition-colors shadow-lg"
           >
             <Play className="w-5 h-5 fill-black" />
-            <span>{t('Putar Proyek', 'Play Project')}</span>
+            {t('Lihat Proyek', 'View Projects')}
           </a>
-
-          {/* Exact Netflix Translucent Grey "More Info" Button */}
-          <button
-            onClick={() => openModal(currentProject)}
-            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-[4px] bg-[rgba(109,109,110,0.7)] hover:bg-[rgba(109,109,110,0.4)] text-white font-bold text-sm sm:text-base transition-colors backdrop-blur-sm cursor-pointer shadow-lg"
-          >
-            <Info className="w-5 h-5 text-white" />
-            <span>{t('Selengkapnya', 'More Info')}</span>
-          </button>
-
-          {/* Download CV Button (Task 1: Highest Priority) */}
           <a
             href="/CV-Andika-Agung-Triadha.pdf"
             download="CV-Andika-Agung-Triadha.pdf"
-            className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-[4px] bg-[#E50914] hover:bg-[#b80710] text-white font-bold text-sm sm:text-base transition-colors shadow-lg shadow-[#E50914]/25 cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-[4px] bg-[#E50914] hover:bg-[#b80710] text-white font-bold text-sm sm:text-base transition-colors shadow-lg"
           >
             <Download className="w-5 h-5" />
-            <span>Download CV</span>
+            Download CV
           </a>
-
-          {/* Circle Add to My List */}
-          <button
-            onClick={() => toggleBookmark(currentProject.id, currentProject.title)}
-            aria-label={bookmarked ? t('Hapus dari Daftar Saya', 'Remove from My List') : t('Tambah ke Daftar Saya', 'Add to My List')}
-            className={`w-11 h-11 rounded-full border border-white/40 flex items-center justify-center transition-all bg-[rgba(42,42,42,0.6)] hover:border-white ${
-              bookmarked ? 'text-[#E50914] border-[#E50914]' : 'text-white'
-            }`}
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-[4px] bg-[rgba(109,109,110,0.75)] hover:bg-[rgba(109,109,110,0.5)] text-white font-bold text-sm sm:text-base transition-colors backdrop-blur-sm shadow-lg"
           >
-            {bookmarked ? <Check className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-          </button>
+            <Info className="w-5 h-5" />
+            {t('Kontak', 'Contact')}
+          </a>
+        </motion.div>
+
+        {/* Featured project strip (still visible) */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="pt-6 border-t border-white/10 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[11px] font-mono tracking-widest text-zinc-400 uppercase">
+              {t('Proyek unggulan', 'Featured project')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-300 hover:text-white border border-white/20 rounded px-2.5 py-1 bg-black/40"
+              aria-label={isPaused ? t('Lanjut putar sorotan', 'Resume featured rotation') : t('Jeda putar sorotan', 'Pause featured rotation')}
+            >
+              {isPaused ? <PlayCircle className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+              {isPaused ? t('Lanjut', 'Resume') : t('Jeda', 'Pause')}
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-white font-bold text-lg sm:text-xl">{currentProject.title}</span>
+            <span className="text-zinc-400 text-sm hidden sm:inline">—</span>
+            <span className="text-zinc-300 text-sm sm:text-base line-clamp-2 max-w-xl">
+              {language === 'en' && currentProject.taglineEn ? currentProject.taglineEn : currentProject.tagline}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => openModal(currentProject)}
+              className="text-xs font-mono px-3 py-1.5 rounded border border-white/30 text-white hover:bg-white/10"
+            >
+              {t('Detail proyek', 'Project details')}
+            </button>
+            {(currentProject.verifiedLiveUrl || (currentProject.projectUrl && currentProject.projectUrl.startsWith('http'))) && (
+              <a
+                href={currentProject.verifiedLiveUrl || currentProject.projectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono px-3 py-1.5 rounded bg-white text-black font-bold hover:bg-white/90"
+              >
+                {t('Buka demo', 'Open demo')}
+              </a>
+            )}
+          </div>
         </motion.div>
       </div>
 
-      {/* Right Edge: Exact Netflix Sound Button & Maturity Rating Tag */}
-      <div className="absolute right-0 bottom-24 sm:bottom-32 z-20 flex items-center gap-3">
-        {/* Circular Volume Toggle Button */}
+      {/* Right controls */}
+      <div className="absolute right-4 sm:right-8 bottom-24 sm:bottom-28 z-20 flex items-center gap-3">
         <button
           onClick={toggleMute}
-          aria-label={isMuted ? 'Nyalakan Audio' : 'Matikan Audio'}
-          className="w-10 h-10 rounded-full border border-white/50 bg-[rgba(42,42,42,0.6)] hover:border-white text-white flex items-center justify-center transition-colors cursor-pointer"
+          aria-label={isMuted ? t('Nyalakan audio latar', 'Unmute ambient audio') : t('Matikan audio latar', 'Mute ambient audio')}
+          className="w-10 h-10 rounded-full border border-white/50 bg-[rgba(42,42,42,0.7)] hover:border-white text-white flex items-center justify-center transition-colors"
         >
           {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
         </button>
-
-        {/* Netflix Exact Maturity Rating Tag attached to right border */}
-        <div className="bg-[rgba(51,51,51,0.6)] border-l-3 border-[#dcdcdc] py-1 pl-3 pr-6 sm:pr-10 text-xs sm:text-sm font-bold text-white flex items-center gap-2 select-none shadow">
-          <span>{currentProject.contentRating}</span>
-          <span className="text-zinc-400 font-normal">|</span>
-          <span className="text-zinc-300 font-normal">{currentProject.runtime}</span>
-        </div>
       </div>
 
-      {/* Bottom Subtle Slide Indicator Tabs */}
-      <div className="relative z-20 flex items-center gap-1.5 mt-8 sm:mt-12">
+      <div className="relative z-20 flex items-center gap-1.5 mt-8 sm:mt-10">
         {featuredProjects.map((proj, idx) => (
           <button
             key={proj.id}
@@ -261,10 +257,10 @@ export default function CinematicHero() {
               setProgress(0);
             }}
             aria-label={`Slide ${idx + 1}`}
-            className="h-1 rounded-full overflow-hidden transition-all duration-300 cursor-pointer"
+            className="h-1 rounded-full overflow-hidden transition-all duration-300"
             style={{
               width: currentIndex === idx ? '36px' : '12px',
-              backgroundColor: currentIndex === idx ? '#E50914' : 'rgba(255,255,255,0.3)',
+              backgroundColor: currentIndex === idx ? '#E50914' : 'rgba(255,255,255,0.35)',
             }}
           />
         ))}

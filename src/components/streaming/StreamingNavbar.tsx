@@ -90,7 +90,7 @@ export default function StreamingNavbar() {
     {
       id: 1,
       title: 'KCD Wilayah VIII: Rilis Versi Publik',
-      desc: 'Sistem Layanan & Pengaduan Terpadu kini terintegrasi 180+ SMKN se-Jabar.',
+      desc: 'Sistem Layanan & Pengaduan Terpadu kini terintegrasi dengan layanan pendidikan di wilayah terkait.',
       time: 'Live',
       unread: true,
     },
@@ -417,7 +417,7 @@ export default function StreamingNavbar() {
 
                       {/* Task 4: Verified LinkedIn URL */}
                       <a
-                        href="https://www.linkedin.com/in/andika-triadha-844976294/"
+                        href="https://www.linkedin.com/in/andika-agung-triadha-57671116b/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-between p-1.5 rounded hover:bg-white/10 hover:text-white transition-colors"
