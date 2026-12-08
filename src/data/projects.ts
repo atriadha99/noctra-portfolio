@@ -128,63 +128,53 @@ export const projectsData: Project[] = [
     id: 'temucashflow',
     number: '02',
     title: 'TemuCashflow',
-    tagline: 'Personal/Small-team Cash Flow Tracking',
-    taglineEn: 'Personal/Small-team Cash Flow Tracking',
-    category: 'Financial Management',
+    tagline: 'Aplikasi Android personal finance (dalam pengembangan)',
+    taglineEn: 'Personal finance Android app (in development)',
+    category: 'Personal Finance (Android)',
     categoryGroup: 'Fintech & Mobile',
-    categories: ['Mobile Development', 'Web Development', 'Backend & Database'],
+    categories: ['Mobile Development'],
     year: '2024 — 2025',
-    role: 'Full-Stack & Mobile Developer',
-    description: 'Aplikasi pencatatan arus kas dan transaksi. Proyek ini ditautkan ke demo web yang tersedia; detail implementasi native Android dapat dijelaskan sebagai studi/iterasi terpisah sesuai repositori yang ada.',
-    descriptionEn: "Cash flow and transaction tracking app. The portfolio links to the available web demo; native Android aspects are described according to the linked repository where applicable.",
-    techStack: ['(sesuai repo/demo yang ditautkan)'],
-    projectUrl: 'https://cashflow-aesthetic.vercel.app',
+    role: 'Android Developer',
+    description: 'Aplikasi Android personal finance yang sedang dikembangkan untuk mencatat pemasukan dan pengeluaran, saldo, transaksi, target tabungan, statistik, serta fondasi dompet/pocket yang masih dikembangkan.',
+    descriptionEn: 'An Android personal finance app in development for recording income and expenses, balances, transactions, savings targets, statistics, and an in-progress wallet/pocket foundation.',
+    techStack: ['Java', 'XML layouts', 'ViewBinding', 'SQLite', 'Android Studio'],
+    projectUrl: '',
     verifiedLiveUrl: '',
-    githubUrl: 'https://github.com/atriadha99/TemuCashflow',
-    verifiedGithubUrl: 'https://github.com/atriadha99/TemuCashflow',
+    githubUrl: '',
+    verifiedGithubUrl: '',
     isFeatured: true,
     isContinueBuilding: true,
-    progressPercentage: 92,
-    developmentStatus: 'Sprint 6 • Cloud Sync Hardening',
-    currentSprint: 'Cross-device offline mutation queue & CSV Ledger reconciliation',
-    highlightBadge: 'Project',
-    matchScore: 98,
-    contentRating: 'FULL-STACK',
-    runtime: 'Web demo',
+    progressPercentage: 40,
+    developmentStatus: 'Dalam pengembangan',
+    currentSprint: 'Pengembangan fitur inti',
+    highlightBadge: 'Android (WIP)',
+    matchScore: 92,
+    contentRating: 'ANDROID',
+    runtime: 'Android app',
     accentColor: '#10b981',
     streamingRows: ['trending', 'fintech', 'continue', 'featured'],
     videoPreviewType: 'cashflow',
     metrics: [
-      { label: 'Access', value: 'Web demo link' },
-      { label: 'Platform', value: 'Web (demo)' },
-      { label: 'Stack', value: 'See repository' }
+      { label: 'Platform', value: 'Android (Android Studio)' },
+      { label: 'Penyimpanan', value: 'SQLite (lokal)' },
+      { label: 'Status', value: 'Dalam pengembangan' }
     ],
     architectureNotes: [
-      'Detail implementasi mengikuti repositori dan demo yang ditautkan.'
+      'Aplikasi Android native: Java, XML layouts, ViewBinding, penyimpanan lokal SQLite.'
     ],
     screenshots: [
       {
-        title: 'Executive Financial Runway & Net Worth',
-        caption: 'Consolidated balance summary across bank accounts, e-wallets, and cash reserves.',
-        tag: 'Dashboard'
-      },
-      {
-        title: 'Android Native Fast-Log Interface',
-        caption: 'One-thumb transaction capture with smart category suggestions and receipt upload.',
-        tag: 'Android App'
-      },
-      {
-        title: 'Shared Family Approval Flow',
-        caption: 'Permission-based approval queue for expenses surpassing custom budget thresholds.',
-        tag: 'Security & RLS'
+        title: 'Tampilan aplikasi (dalam pengembangan)',
+        caption: 'Cuplikan antarmuka akan diperbarui seiring progres pengembangan.',
+        tag: 'Android'
       }
     ],
     caseStudy: {
-      overview: 'TemuCashflow adalah proyek aplikasi Android personal finance yang sedang dikembangkan untuk pencatatan pemasukan dan pengeluaran.',
-      problem: 'Membutuhkan cara praktis mencatat transaksi dan melihat ringkasan dasar keuangan di Android.',
-      approach: 'Mengembangkan aplikasi Android native dengan Java, XML layouts, dan ViewBinding di Android Studio, serta menyimpan data secara lokal menggunakan SQLite.',
-      implementation: 'Fitur yang dikembangkan/direncanakan mencakup pencatatan pemasukan dan pengeluaran, saldo, daftar transaksi, target tabungan, dan statistik; fondasi dompet/pocket sedang dikembangkan. Fitur yang belum selesai tidak dinyatakan sudah jadi.',
-      result: 'Proyek masih dalam pengembangan; detail lebih lanjut akan diperbarui seiring progres.',
+      overview: 'TemuCashflow adalah aplikasi Android personal finance yang sedang dikembangkan untuk membantu pencatatan keuangan sehari-hari di perangkat Android.',
+      problem: 'Membutuhkan cara praktis mencatat pemasukan/pengeluaran dan melihat ringkasan dasar di Android.',
+      approach: 'Mengembangkan antarmuka Android dengan Java dan XML layouts, ViewBinding, serta penyimpanan lokal SQLite di Android Studio.',
+      implementation: 'Fitur yang direncanakan/dikembangkan: pencatatan pemasukan dan pengeluaran, saldo, daftar transaksi, target tabungan, statistik; fondasi dompet/pocket sedang dikembangkan. Fitur yang belum selesai tidak dinyatakan sudah jadi.',
+      result: 'Masih dalam pengembangan. Tidak ada demo publik atau repositori publik yang ditautkan saat ini.',
       technologies: ['Java', 'XML layouts', 'ViewBinding', 'SQLite', 'Android Studio']
     }
   },

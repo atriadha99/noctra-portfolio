@@ -180,7 +180,7 @@ export default function SimulatedVideoPreview({
                 <span className="text-xs font-bold text-white">Beberapa sekolah</span>
               </div>
               <div className="p-2 rounded bg-black/70 border border-blue-500/20 text-center">
-                <span className="block text-[9px] text-zinc-500">DISPATCH SLA</span>
+                <span className="block text-[9px] text-zinc-500">STATUS</span>
                 <span className="text-xs font-bold text-emerald-400">AKTIF</span>
               </div>
             </div>

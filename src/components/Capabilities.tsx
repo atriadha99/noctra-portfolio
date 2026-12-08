@@ -49,7 +49,7 @@ export default function Capabilities() {
                 {cap.category}
               </h3>
               <p className="text-xs font-semibold text-[#46d369] uppercase tracking-wider mb-3">
-                {cap.subtitle} • 99% KECOCOKAN
+                {cap.subtitle}
               </p>
               <p className="text-sm text-[#bcbcbc] leading-relaxed font-normal mb-6">
                 {cap.description}
